@@ -1,0 +1,4 @@
+review = true
+text = '''
+- No mocks: a test runs the real code. Pure logic is tested by small tests, side effects by the acceptance tests
+- A test asserts behavior the module is responsible for. It does not restate the implementation'''

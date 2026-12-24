@@ -1,0 +1,4 @@
+rule = "Every commit of the branch is an ordinary commit whose subject is `:<gitmoji>: <Verb> <what>`, at most 72 characters."
+check = "commits"
+transitions = ["task", "pr"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

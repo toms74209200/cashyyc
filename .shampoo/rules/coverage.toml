@@ -1,0 +1,5 @@
+rule = "Small-test line coverage of the code outside the modules in scripts/coverage_ignore.txt is at least 95%."
+check = "small-tests"
+transitions = ["task", "pr"]
+paths = ["**.rs", "**/Cargo.toml", "Cargo.toml", "Cargo.lock", "scripts/test-small.sh", "scripts/judge-coverage.sh", "scripts/coverage_ignore.txt"]
+judge = { command = "scripts/judge-coverage.sh out/small.lcov", exit = { 1 = "task-failure", other = "workflow-failure" } }

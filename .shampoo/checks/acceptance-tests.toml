@@ -1,0 +1,2 @@
+command = "scripts/test-acceptance.sh"
+size = "large"
