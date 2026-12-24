@@ -176,7 +176,10 @@ fn filtered_indices(items: &[String], query: &str) -> Vec<usize> {
     scored.into_iter().map(|(i, _)| i).collect()
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "a frame is drawn from every part of the selection state"
+)]
 fn render_select_frame(
     label: &str,
     query: &str,

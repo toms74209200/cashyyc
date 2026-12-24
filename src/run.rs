@@ -1576,7 +1576,10 @@ enum LifecycleMarker<'a> {
     Once(&'a str),
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "docker exec takes each of these as its own option"
+)]
 fn run_lifecycle_in_container(
     d: &mut impl Docker,
     cmd: &LifecycleCmd,

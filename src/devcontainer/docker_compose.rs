@@ -112,8 +112,6 @@ impl ServiceResolved {
     }
 }
 
-/// The service's own entrypoint and command as `docker compose config` resolves them.
-/// Values keep compose's `$$` escaping.
 #[derive(Debug, Default, PartialEq)]
 pub struct ServiceCommand {
     pub entrypoint: Option<Vec<String>>,
@@ -137,9 +135,10 @@ impl ServiceCommand {
         }
     }
 
-    /// Adds `label` and the keepalive entrypoint to the service in `content`. It runs `entrypoints` first,
-    /// then execs the service's own entrypoint and command unless `override_command` is true.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the override merges the service, the features and the image"
+    )]
     pub fn to_compose_override(
         &self,
         content: &str,
