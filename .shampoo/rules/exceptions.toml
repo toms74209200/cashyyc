@@ -1,0 +1,5 @@
+rule = "The only lint exception is `#[expect(<lint>, reason = \"<reason>\")]`."
+check = "exceptions"
+transitions = ["edit", "task", "pr"]
+paths = ["src/**", "sg/rules/exceptions.yml", "scripts/check-sg.sh", "scripts/ast-grep.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

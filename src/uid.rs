@@ -262,8 +262,6 @@ mod tests {
         }
     }
 
-    // resolve_remote_user tests (internal helper)
-
     #[test]
     fn when_config_user_is_root_then_returns_root() {
         assert_eq!(
@@ -608,8 +606,6 @@ mod tests {
         };
         assert_eq!(image_user, "root");
     }
-
-    // passwd_uid_gid tests
 
     const PASSWD: &str = "root:x:0:0:root:/root:/bin/bash\n\
         daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n\

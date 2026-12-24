@@ -1,0 +1,4 @@
+review = true
+text = '''
+- Devcontainer behavior follows the specification and the official implementation (devcontainers/cli). A change to it names what it was checked against
+- What they do not settle, such as CLI options and the wording of messages, is a decision for a human'''

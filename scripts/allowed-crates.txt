@@ -1,0 +1,2 @@
+# <kind> <crate>  <reason>
+dev random-string  in-repository crate that generates test input

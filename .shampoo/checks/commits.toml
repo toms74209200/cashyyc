@@ -1,0 +1,2 @@
+command = "scripts/check-commits.sh"
+size = "small"

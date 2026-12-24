@@ -1,0 +1,5 @@
+rule = "Every small test passes."
+check = "small-tests"
+transitions = ["edit", "task", "pr"]
+paths = ["**.rs", "**/Cargo.toml", "Cargo.toml", "Cargo.lock", "scripts/test-small.sh", "scripts/trace-exec.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

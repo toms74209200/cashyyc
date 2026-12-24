@@ -1,0 +1,5 @@
+rule = "Small tests are small: no network, no other processes and no files outside the build's target directory, judged from strace traces. /dev/urandom is allowed as the source of random test input."
+check = "small-tests"
+transitions = ["edit", "task", "pr"]
+paths = ["**.rs", "**/Cargo.toml", "Cargo.toml", "Cargo.lock", "scripts/test-small.sh", "scripts/trace-exec.sh", "scripts/judge-side-effects.sh"]
+judge = { command = "scripts/judge-side-effects.sh out/traces", exit = { 1 = "task-failure", other = "workflow-failure" } }

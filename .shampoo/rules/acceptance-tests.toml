@@ -1,0 +1,5 @@
+rule = "Every acceptance test passes. They run whole, never in part."
+check = "acceptance-tests"
+transitions = ["task", "pr"]
+paths = ["**.rs", "**/Cargo.toml", "Cargo.toml", "Cargo.lock", "features/**", "tests/acceptance/**", "scripts/test-acceptance.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

@@ -1,0 +1,5 @@
+rule = "A new test is named `when_<target>_with_<given condition>_then_returns_<expected>`. The limit in .shampoo/checks/test-names.toml counts the old names left, and only goes down."
+check = "test-names"
+transitions = ["edit", "task", "pr"]
+paths = ["src/**", "sg/rules/test-names.yml", "scripts/check-sg.sh", "scripts/ast-grep.sh", ".shampoo/checks/test-names.toml"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

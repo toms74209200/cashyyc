@@ -1,0 +1,5 @@
+rule = "Every crate the code depends on is in scripts/allowed-crates.txt with its reason. Adding one is a decision for a human."
+check = "dependencies"
+transitions = ["edit", "task", "pr"]
+paths = ["**/Cargo.toml", "Cargo.toml", "Cargo.lock", "scripts/allowed-crates.txt", "scripts/check-dependencies.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

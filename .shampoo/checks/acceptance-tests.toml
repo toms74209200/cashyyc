@@ -1,0 +1,3 @@
+command = "scripts/test-acceptance.sh"
+size = "large"
+needs = ["lint", "small-tests"]

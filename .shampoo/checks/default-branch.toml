@@ -1,0 +1,2 @@
+command = "scripts/check-default-branch.sh"
+size = "small"

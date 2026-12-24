@@ -1,0 +1,12 @@
+[orchestrator]
+merge = "merge"
+
+[test-sizes.large]
+max-seconds = 1800
+
+[[state-machine.human-review.views]]
+show = "overview"
+
+[[state-machine.human-review.views]]
+show = "diff"
+in = "difit"

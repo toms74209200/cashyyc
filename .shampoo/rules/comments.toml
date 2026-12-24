@@ -1,0 +1,5 @@
+rule = "Comments are prohibited in Rust code, doc comments and test code included. What a comment would say goes into names and types."
+check = "comments"
+transitions = ["edit", "task", "pr"]
+paths = ["src/**", "sg/rules/comments.yml", "scripts/check-sg.sh", "scripts/ast-grep.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }

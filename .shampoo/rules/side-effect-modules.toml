@@ -1,0 +1,5 @@
+rule = "Side effects (files, processes, network, environment, terminal, clocks) live only in src/main.rs and the modules in scripts/coverage_ignore.txt. Everything else is pure and takes its inputs as arguments."
+check = "side-effect-modules"
+transitions = ["edit", "task", "pr"]
+paths = ["src/**", "scripts/coverage_ignore.txt", "scripts/check-side-effect-modules.sh"]
+judge = { exit = { 1 = "task-failure", other = "workflow-failure" } }
