@@ -1,0 +1,15 @@
+id: exceptions
+language: Rust
+severity: error
+message: The only lint exception is `#[expect(<lint>, reason = "<reason>")]`.
+rule:
+  any:
+    - kind: attribute_item
+      regex: ^#\[(allow|rustfmt::skip|cfg_attr)
+    - kind: inner_attribute_item
+      regex: ^#!\[(allow|expect|rustfmt::skip|cfg_attr)
+    - all:
+        - kind: attribute_item
+          regex: ^#\[expect\(
+        - not:
+            regex: reason\s*=\s*"[^"]+"
